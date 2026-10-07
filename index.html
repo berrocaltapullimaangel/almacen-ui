@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Despachos · Almacén Perú</title>
   <link rel="stylesheet" href="estilos.css">
-  <script src="app.js" defer></script>
 </head>
 <body>
   <main>
@@ -20,27 +19,27 @@
     <div class="superior">
       <section class="panel">
         <h2>Nuevo pedido</h2>
-        <form id="formulario">
-          <label>Destino <input id="destino" required maxlength="60" placeholder="Ej. Tienda Centro"></label>
-          <label>Producto <select id="producto" required></select></label>
-          <label>Unidades <input id="cantidad" type="number" min="1" step="1" required value="1"></label>
+        <form action="/pedidos" method="post">
+          <label>Destino <input id="destino" name="destino" required maxlength="60" placeholder="Ej. Tienda Centro"></label>
+          <label>Producto <select id="producto" name="producto" required>{{OPCIONES}}</select></label>
+          <label>Unidades <input id="cantidad" name="cantidad" type="number" min="1" step="1" required value="1"></label>
           <button type="submit">Crear pedido</button>
         </form>
-        <p id="mensaje" role="status"></p>
+        <p id="mensaje" role="status">{{MENSAJE}}</p>
       </section>
       <section class="panel">
         <h2>Existencias de almacén</h2>
         <div class="tabla">
           <table>
             <thead><tr><th scope="col">Producto</th><th scope="col">Disponible</th><th scope="col">Reservado</th><th scope="col">Salidas</th></tr></thead>
-            <tbody id="existencias"></tbody>
+            <tbody id="existencias">{{EXISTENCIAS}}</tbody>
           </table>
         </div>
       </section>
     </div>
     <section aria-labelledby="flujo">
       <h2 id="flujo">Flujo de pedidos</h2>
-      <div id="tablero"></div>
+      <div id="tablero">{{TABLERO}}</div>
     </section>
   </main>
 </body>
