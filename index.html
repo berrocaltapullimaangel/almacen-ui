@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTROL VISUAL DE EMBALAJE Y DESPACHO — ALMACÉN</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212; /* Fondo oscuro */
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Barra de herramientas superior */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            background-color: #1f1f1f;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* Colores de botones originales */
+        .btn-green { background-color: #28a745; }
+        .btn-blue { background-color: #007bff; }
+        .btn-gray { background-color: #6c757d; }
+        .btn-yellow { background-color: #ffc107; color: black; }
+        .btn-purple { background-color: #6f42c1; }
+        .btn-red { background-color: #dc3545; }
+
+        /* Nuevo botón de Hackeo */
+        .btn-hacked { 
+            background-color: #ff0000; 
+            font-size: 16px;
+            padding: 10px 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+
+        /* Contenido principal */
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .zone {
+            background-color: #1f1f1f;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #00bcd4;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #00bcd4;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .status {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+
+        .stat-box {
+            background-color: #2d2d2d;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Sección de SharePoint y Pedidos */
+        .extra-sections {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #1f1f1f;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #ffc107;
+        }
+
+        /* Overlay de Hackeo */
+        #hack-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: none; /* Oculto por defecto */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .hack-message {
+            text-align: center;
+            color: #ff0000;
+            border: 5px solid #ff0000;
+            padding: 50px;
+            border-radius: 20px;
+            background-color: #000;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+        }
+
+        .hack-message h1 {
+            font-size: 3em;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .hack-message p {
+            font-size: 1.5em;
+            color: #fff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Herramientas -->
+    <div class="toolbar">
+        <button class="btn-green">Subir CSV SharePoint</button>
+        <button class="btn-blue">+ Nuevo Pedido Manual</button>
+        <button class="btn-gray">Exportar CSV Actualizado</button>
+        <button class="btn-yellow">Sonido ON</button>
+        <button class="btn-purple">Modo Pantalla TV</button>
+        <button class="btn-red">Limpiar Tablero</button>
+        
+        <!-- AQUÍ ESTÁ EL NUEVO BOTÓN -->
+        <button class="btn-hacked" onclick="activarHack()">🚨 PÁGINA HACKEADA 🚨</button>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="main-content">
+        <div class="zone">
+            <h2>ZONA DE EMBALAJE</h2>
+            <p class="status">En preparación • Presiona "LISTO PARA DESPACHO ➔" o doble clic</p>
+            <div class="stat-box">
+                Total Bultos<br>
+                <span class="stat-number">0</span>
+            </div>
+        </div>
+
+        <div class="zone">
+            <h2>ZONA DE DESPACHO</h2>
+            <p class="status">Embalaje terminado • Listo para transporte</p>
+            <div class="stat-box">
+                Bultos Listos<br>
+                <span class="stat-number">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secciones Adicionales -->
+    <div class="extra-sections">
+        <div class="card">
+            <h3>📊 Archivo SharePoint Procesado</h3>
+            <p>Estado: <strong>Listo</strong></p>
+        </div>
+        <div class="card">
+            <h3>➕ Agregar Pedido Manual</h3>
+            <p>Ingrese los detalles del pedido.</p>
+        </div>
+        <div class="card">
+            <h3>⚠️ ¿Limpiar Tablero de ALMACEN-PRINCIPAL?</h3>
+            <p>¿Está seguro que desea borrar todos los datos?</p>
+        </div>
+        <div class="card">
+            <h3>🔗 Compartir Tablero en Tiempo Real</h3>
+            <p>Enlace activo: <a href="#" style="color:#00bcd4;">copiar enlace</a></p>
+        </div>
+    </div>
+
+    <!-- Overlay de Hackeo -->
+    <div id="hack-overlay">
+        <div class="hack-message">
+            <h1>⚠️ ALERTA ⚠️</h1>
+            <p>ESTA PÁGINA HA SIDO HACKEADA</p>
+            <p style="font-size: 1em; color: #ccc;">Sistema comprometido. Acceso no autorizado detectado.</p>
+            <button onclick="cerrarHack()" style="margin-top: 20px; background: #ff0000; color: white; border: none; padding: 10px 20px; cursor: pointer;">Cerrar Alerta</button>
+        </div>
+    </div>
+
+    <script>
+        function activarHack() {
+            // Mostrar el overlay
+            document.getElementById('hack-overlay').style.display = 'flex';
+            
+            // Cambiar el fondo de la página a rojo oscuro
+            document.body.style.backgroundColor = '#2a0000';
+            
+            // Sonido de alarma (opcional, usa un sonido genérico)
+            let audio = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+            audio.play().catch(e => console.log("Audio bloqueado por navegador"));
+        }
+
+        function cerrarHack() {
+            document.getElementById('hack-overlay').style.display = 'none';
+            document.body.style.backgroundColor = '#121212';
+        }
+    </script>
+
+</body>
+</html>
