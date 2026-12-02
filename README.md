@@ -6,12 +6,6 @@ Almacén Perú es un proyecto de aplicación web orientado a la gestión y organ
 
 Este proyecto tiene una finalidad académica y busca aplicar los conocimientos adquiridos durante el cuarto ciclo de estudios.
 
-🚀 Demo del proyecto
-
-Puedes acceder a la aplicación mediante el siguiente enlace:
-
-🔗 Almacén Perú
-
 🎯 Objetivos del proyecto
 
 📦 Facilitar la gestión de productos.
