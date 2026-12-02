@@ -1,0 +1,45 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #162638;
+  background: #eef2f5;
+  --azul: #164f91;
+  --borde: #cbd6e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1180px; margin: auto; padding: 42px 24px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
+header a { color: var(--azul); font-weight: 650; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 8px 0 4px; letter-spacing: -.045em; }
+h2, h3, p { margin: 0; }
+h2 { font-size: 1.18rem; }
+h3 { font-size: 1rem; }
+header p, .vacio { color: #4a5d73; }
+.demo { background: #fff; border: 1px solid var(--borde); border-radius: 24px; padding: 7px 12px; font-size: .85rem; }
+.superior { display: grid; grid-template-columns: 1fr 1.2fr; align-items: stretch; gap: 16px; margin-bottom: 28px; }
+.panel { background: white; border: 1px solid var(--borde); padding: 18px; border-radius: 14px; min-width: 0; }
+form { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px; margin-top: 12px; }
+form label:first-child { grid-column: 1 / -1; }
+label { font-weight: 600; font-size: .9rem; }
+input, select, button { font: inherit; border-radius: 8px; padding: 8px 10px; }
+input, select { display: block; margin-top: 4px; width: 100%; border: 1px solid #8499ab; background: #fff; color: inherit; }
+button { background: var(--azul); color: white; border: 1px solid var(--azul); cursor: pointer; font-weight: 650; }
+button:hover { background: #103d71; }
+:focus-visible { outline: 3px solid #b45509; outline-offset: 3px; }
+#mensaje:not(:empty) { margin-top: 12px; font-size: .9rem; }
+.tabla { overflow-x: auto; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--borde); }
+td small { display: block; color: #4a5d73; }
+#tablero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+.columna { background: #e3eaf2; }
+.columna:last-child { background: #e1ede6; }
+.titulo-columna { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.pedido { padding: 12px; border-radius: 9px; background: white; overflow-wrap: anywhere; }
+.pedido + .pedido { margin-top: 10px; }
+.pedido p, .vacio { margin: 6px 0; font-size: .9rem; }
+.pedido button { margin-top: 4px; }
+@media (max-width: 740px) {
+  main { padding: 24px 14px; }
+  .superior, #tablero { grid-template-columns: 1fr; }
+}

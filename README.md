@@ -1,47 +1,20 @@
-📦 Almacén Perú – Sistema de Gestión de Inventarios
+# Tablero de despachos · Almacén Perú
 
-📋 Descripción
+Demo de almacén que complementa [Inventario Perú](https://github.com/berrocaltapullimaangel/inventario-peru). Mientras ese proyecto consulta existencias y registra movimientos, este tablero muestra cómo preparar un pedido y registrar su salida. Usa un catálogo ficticio y guarda los pedidos en el navegador.
 
-Almacén Perú es un proyecto de aplicación web orientado a la gestión y organización de almacenes, facilitando el control de productos y el manejo de inventarios.
+## Cómo probarlo
 
-Este proyecto tiene una finalidad académica y busca aplicar los conocimientos adquiridos durante el cuarto ciclo de estudios.
+Ejecuta en la raíz del repositorio:
 
-🎯 Objetivos del proyecto
+```sh
+python3 -m http.server 3002 --bind 127.0.0.1
+```
 
-📦 Facilitar la gestión de productos.
+Abre `http://127.0.0.1:3002` en el navegador.
 
-📊 Mejorar el control de inventarios.
+1. Crea un pedido de 5 cajas para «Tienda Este». Las unidades pasan de disponibles a reservadas.
+2. Marca el pedido como listo. La cantidad reservada se mantiene.
+3. Registra la salida. Las unidades pasan de reservadas a salidas, sin volver a descontarse.
+4. Recarga la página y comprueba que el pedido sigue en **Despachado**.
 
-🗃️ Organizar la información del almacén.
-
-💻 Aplicar conocimientos de desarrollo web.
-
-📈 Facilitar la toma de decisiones mediante la información.
-
-🛠️ Herramientas y plataformas
-
-GitHub: almacenamiento y control de versiones del proyecto.
-
-Vercel: publicación de la aplicación web.
-
-Navegador web: acceso a la aplicación.
-
-📚 Conocimientos aplicados
-
-Lógica de programación.
-
-Gestión de información.
-
-Fundamentos de bases de datos.
-
-Desarrollo de aplicaciones web.
-
-Diseño de interfaces.
-
-Control de versiones.
-
-Área: Desarrollo web y gestión de información.
-
-País: Perú 🇵🇪
-
-⭐ Proyecto desarrollado con fines educativos y de aprendizaje tecnológico.
+El tablero usa HTML, CSS y JavaScript. El stock disponible se calcula restando las reservas y las salidas al stock inicial. Los datos de la demo son independientes de la hoja de Inventario Perú.
